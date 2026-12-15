@@ -1,0 +1,89 @@
+trial_id,stage,symbol,timeframe,range_read_back,status,net_pnl,profit_factor,total_trades,winning_trades,losing_trades,win_rate_pct,expectancy,max_drawdown
+stage0-15-baseline,stage0,MES1!,15,Last 365 days,completed,-1011.01,0.629,13,4,9,30.77,-77.77,1309.79
+stage0-60-baseline,stage0,MES1!,60,Last 365 days,completed,-669.16,0.217,3,1,2,33.33,-223.0533333333333,669.16
+stage0-240-baseline,stage0,MES1!,240,Last 365 days,completed,,,,,,,,
+stage0-D-baseline,stage0,MES1!,D,Last 365 days,completed,,,,,,,,
+stage1-15-dir-Any,stage1,MES1!,15,Last 365 days,completed,-1011.01,0.629,13,4,9,30.77,-77.77,1309.79
+stage1-15-dir-Bullish Only,stage1,MES1!,15,Last 365 days,completed,-866.12,0.593,9,3,6,33.33,-96.23555555555555,1413.13
+stage1-15-dir-Bearish Only,stage1,MES1!,15,Last 365 days,completed,-402.49,0.894,21,8,13,38.1,-19.166190476190476,1528.61
+stage1-15-wick-1.0,stage1,MES1!,15,Last 365 days,completed,-2234.93,0,10,0,10,0,-223.493,2234.93
+stage1-15-trend-off,stage1,MES1!,15,Last 365 days,completed,-941.56,0.643,14,6,8,42.86,-67.25428571428571,1590.04
+stage1-15-trend-daily200,stage1,MES1!,15,Last 365 days,completed,,,,,,,,
+stage1-15-atr-0.75,stage1,MES1!,15,Last 365 days,completed,-1116.9,0.38,10,3,7,30,-111.69000000000001,1288.84
+stage1-15-atr-1.0,stage1,MES1!,15,Last 365 days,completed,-974.73,0.556,12,4,8,33.33,-81.2275,974.73
+stage1-15-atr-1.5,stage1,MES1!,15,Last 365 days,completed,-1115.37,0.566,11,3,8,27.27,-101.39727272727272,1115.37
+stage1-15-rr-1.5,stage1,MES1!,15,Last 365 days,completed,-1007.69,0.58,13,5,8,38.46,-77.51461538461538,1726.16
+stage1-15-rr-2.5,stage1,MES1!,15,Last 365 days,completed,-1045.34,0.598,11,3,8,27.27,-95.03090909090908,1467.73
+stage1-15-rr-3.0,stage1,MES1!,15,Last 365 days,completed,-1093.66,0.579,10,2,8,20,-109.36600000000001,1370.18
+stage1-60-dir-Any,stage1,MES1!,60,Last 365 days,completed,-526.73,0.384,3,1,2,33.33,-175.57666666666668,636.34
+stage1-60-dir-Bullish Only,stage1,MES1!,60,Last 365 days,completed,-669.16,0.217,3,1,2,33.33,-223.0533333333333,669.16
+stage1-60-dir-Bearish Only,stage1,MES1!,60,Last 365 days,completed,311.8,1.18,6,2,4,33.33,51.96666666666667,895.42
+stage1-60-wick-1.0,stage1,MES1!,60,Last 365 days,completed,185.74,,1,1,0,100,185.74,184.56
+stage1-60-trend-off,stage1,MES1!,60,Last 365 days,completed,1049.09,3.185,6,4,2,66.67,174.84833333333333,664.59
+stage1-60-trend-daily200,stage1,MES1!,60,Last 365 days,completed,,,,,,,,
+stage1-60-atr-0.75,stage1,MES1!,60,Last 365 days,completed,-421.78,0.35,3,1,2,33.33,-140.59333333333333,535.14
+stage1-60-atr-1.0,stage1,MES1!,60,Last 365 days,completed,-466.76,0.418,3,1,2,33.33,-155.58666666666667,621.35
+stage1-60-atr-1.5,stage1,MES1!,60,Last 365 days,completed,-1026.91,0,2,0,2,0,-513.455,1026.91
+stage1-60-rr-1.5,stage1,MES1!,60,Last 365 days,completed,-740.37,0.134,3,1,2,33.33,-246.79,740.37
+stage1-60-rr-2.5,stage1,MES1!,60,Last 365 days,completed,-597.94,0.301,3,1,2,33.33,-199.31333333333336,636.34
+stage1-60-rr-3.0,stage1,MES1!,60,Last 365 days,completed,-526.73,0.384,3,1,2,33.33,-175.57666666666668,636.34
+stage1-240-dir-Any,stage1,MES1!,240,Last 365 days,completed,,,,,,,,
+stage1-240-dir-Bullish Only,stage1,MES1!,240,Last 365 days,completed,,,,,,,,
+stage1-240-dir-Bearish Only,stage1,MES1!,240,Last 365 days,completed,-9.49,0.994,4,1,3,25,-2.3725,1451.83
+stage1-240-wick-1.0,stage1,MES1!,240,Last 365 days,completed,,,,,,,,
+stage1-240-trend-off,stage1,MES1!,240,Last 365 days,completed,1651.97,,1,1,0,100,1651.97,217.95
+stage1-240-trend-daily200,stage1,MES1!,240,Last 365 days,completed,,,,,,,,
+stage1-240-atr-0.75,stage1,MES1!,240,Last 365 days,completed,,,,,,,,
+stage1-240-atr-1.0,stage1,MES1!,240,Last 365 days,completed,,,,,,,,
+stage1-240-atr-1.5,stage1,MES1!,240,Last 365 days,completed,,,,,,,,
+stage1-240-rr-1.5,stage1,MES1!,240,Last 365 days,completed,,,,,,,,
+stage1-240-rr-2.5,stage1,MES1!,240,Last 365 days,completed,,,,,,,,
+stage1-240-rr-3.0,stage1,MES1!,240,Last 365 days,completed,,,,,,,,
+stage2-template-15-ema-100,stage2-template,MES1!,15,Last 365 days,completed,-1093.66,0.579,10,2,8,20,-109.36600000000001,1370.18
+stage2-template-15-ema-150,stage2-template,MES1!,15,Last 365 days,completed,-927.13,0.649,13,4,9,30.77,-71.31769230769231,1225.91
+stage2-template-15-ema-250,stage2-template,MES1!,15,Last 365 days,completed,-1011.01,0.629,13,4,9,30.77,-77.77,1309.79
+stage2-template-15-rr-fine-1.25,stage2-template,MES1!,15,Last 365 days,completed,-1266.57,0.461,13,5,8,38.46,-97.42846153846153,1857.48
+stage2-template-15-rr-fine-1.75,stage2-template,MES1!,15,Last 365 days,completed,-910.63,0.615,13,4,9,30.77,-70.04846153846154,1358.56
+stage2-template-15-rr-fine-2.25,stage2-template,MES1!,15,Last 365 days,completed,-1225.43,0.528,11,3,8,27.27,-111.40272727272728,1516.51
+stage2-template-15-rr-fine-3.5,stage2-template,MES1!,15,Last 365 days,completed,-1906.64,0.235,11,1,10,9.09,-173.3309090909091,1906.64
+stage2-template-15-atr10-0.75,stage2-template,MES1!,15,Last 365 days,completed,-969.7,0.471,13,4,9,30.77,-74.5923076923077,969.7
+stage2-template-15-atr10-1.0,stage2-template,MES1!,15,Last 365 days,completed,-947.21,0.573,12,4,8,33.33,-78.93416666666667,947.21
+stage2-template-15-atr10-1.5,stage2-template,MES1!,15,Last 365 days,completed,-1134.13,0.565,11,3,8,27.27,-103.10272727272728,1141.32
+stage2-template-15-atr20-0.75,stage2-template,MES1!,15,Last 365 days,completed,-893.39,0.487,11,4,7,36.36,-81.21727272727273,893.39
+stage2-template-15-atr20-1.0,stage2-template,MES1!,15,Last 365 days,completed,-1014.75,0.534,12,4,8,33.33,-84.5625,1014.75
+stage2-template-15-atr20-1.5,stage2-template,MES1!,15,Last 365 days,completed,-865.87,0.689,13,4,9,30.77,-66.60538461538462,1038.56
+stage2-template-15-wick-0.5,stage2-template,MES1!,15,Last 365 days,completed,-1752.54,0.233,10,2,8,20,-175.254,1752.54
+stage2-template-15-wick-1.5,stage2-template,MES1!,15,Last 365 days,completed,-2234.93,0,10,0,10,0,-223.493,2234.93
+stage2-template-60-ema-100,stage2-template,MES1!,60,Last 365 days,completed,,,,,,,,
+stage2-template-60-ema-150,stage2-template,MES1!,60,Last 365 days,completed,-669.16,0.217,3,1,2,33.33,-223.0533333333333,669.16
+stage2-template-60-ema-250,stage2-template,MES1!,60,Last 365 days,completed,-669.16,0.217,3,1,2,33.33,-223.0533333333333,669.16
+stage2-template-60-rr-fine-1.25,stage2-template,MES1!,60,Last 365 days,completed,-88.2,0.805,3,2,1,66.67,-29.400000000000002,672
+stage2-template-60-rr-fine-1.75,stage2-template,MES1!,60,Last 365 days,completed,-702.89,0.178,3,1,2,33.33,-234.29666666666665,702.89
+stage2-template-60-rr-fine-2.25,stage2-template,MES1!,60,Last 365 days,completed,-631.68,0.261,3,1,2,33.33,-210.55999999999997,636.34
+stage2-template-60-rr-fine-3.5,stage2-template,MES1!,60,Last 365 days,completed,-813.27,0,2,0,2,0,-406.635,813.27
+stage2-template-60-atr10-0.75,stage2-template,MES1!,60,Last 365 days,completed,-459.26,0.28,3,1,2,33.33,-153.08666666666667,523.9
+stage2-template-60-atr10-1.0,stage2-template,MES1!,60,Last 365 days,completed,-511.74,0.347,3,1,2,33.33,-170.58,606.36
+stage2-template-60-atr10-1.5,stage2-template,MES1!,60,Last 365 days,completed,-955.7,0,2,0,2,0,-477.85,955.7
+stage2-template-60-atr20-0.75,stage2-template,MES1!,60,Last 365 days,completed,-388.05,0.419,3,1,2,33.33,-129.35,546.39
+stage2-template-60-atr20-1.0,stage2-template,MES1!,60,Last 365 days,completed,-813.27,0,2,0,2,0,-406.635,813.27
+stage2-template-60-atr20-1.5,stage2-template,MES1!,60,Last 365 days,completed,-1101.88,0,2,0,2,0,-550.94,1101.88
+stage2-template-60-wick-0.5,stage2-template,MES1!,60,Last 365 days,completed,-217.37,0.461,2,1,1,50,-108.685,403.12
+stage2-template-60-wick-1.5,stage2-template,MES1!,60,Last 365 days,completed,,,,,,,,
+stage2-template-240-ema-100,stage2-template,MES1!,240,Last 365 days,completed,,,,,,,,
+stage2-template-240-ema-150,stage2-template,MES1!,240,Last 365 days,completed,,,,,,,,
+stage2-template-240-ema-250,stage2-template,MES1!,240,Last 365 days,completed,,,,,,,,
+stage2-template-240-rr-fine-1.25,stage2-template,MES1!,240,Last 365 days,completed,,,,,,,,
+stage2-template-240-rr-fine-1.75,stage2-template,MES1!,240,Last 365 days,completed,,,,,,,,
+stage2-template-240-rr-fine-2.25,stage2-template,MES1!,240,Last 365 days,completed,,,,,,,,
+stage2-template-240-rr-fine-3.5,stage2-template,MES1!,240,Last 365 days,completed,,,,,,,,
+stage2-template-240-atr10-0.75,stage2-template,MES1!,240,Last 365 days,completed,,,,,,,,
+stage2-template-240-atr10-1.0,stage2-template,MES1!,240,Last 365 days,completed,,,,,,,,
+stage2-template-240-atr10-1.5,stage2-template,MES1!,240,Last 365 days,completed,,,,,,,,
+stage2-template-240-atr20-0.75,stage2-template,MES1!,240,Last 365 days,completed,,,,,,,,
+stage2-template-240-atr20-1.0,stage2-template,MES1!,240,Last 365 days,completed,,,,,,,,
+stage2-template-240-atr20-1.5,stage2-template,MES1!,240,Last 365 days,completed,,,,,,,,
+stage2-template-240-wick-0.5,stage2-template,MES1!,240,Last 365 days,completed,,,,,,,,
+stage2-template-240-wick-1.5,stage2-template,MES1!,240,Last 365 days,completed,,,,,,,,
+stage3-15-recency-baseline,stage3-validation,MES1!,15,,failed,,,,,,,,
+stage3-60-recency-baseline,stage3-validation,MES1!,60,,failed,,,,,,,,
+stage3-240-recency-baseline,stage3-validation,MES1!,240,,failed,,,,,,,,

@@ -46,6 +46,13 @@ register('indicator', {
         return indCore.setInputs({ entity_id: positionals[0], inputs: opts.inputs });
       },
     }],
+    ['inputs', {
+      description: 'Read full input schema + current values for an entity (id/name/type/options/value)',
+      handler: (opts, positionals) => {
+        if (!positionals[0]) throw new Error('Entity ID required. Usage: tv indicator inputs eFu1Ot');
+        return indCore.getInputs({ entity_id: positionals[0] });
+      },
+    }],
     ['get', {
       description: 'Get indicator info and inputs',
       handler: (opts, positionals) => {

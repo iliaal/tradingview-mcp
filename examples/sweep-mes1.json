@@ -1,0 +1,1987 @@
+{
+  "name": "MES1! sweep-manipulation staged search",
+  "symbol": "MES1!",
+  "strategy": {
+    "name": "SwpManipSt",
+    "entity_match": "Sweep & Manipulation",
+    "pine_source": "projects/tradingview-coding/sweep-manipulation-candle/sweep-manipulation-candle-strategy.pine",
+    "pine_sha256": "8ae4e07241c86362de73e7b869d836ec9e39b8b31a15c27636c899fdcff53c0c"
+  },
+  "broker": null,
+  "broker_note": "No broker-dialog writes in sweep: setBrokerSettings dialog commit/readback is unreliable on this build (Ok button not found / pyramiding+commission readback null, verified live). Fixed basis is the loaded entity's own broker properties (in_20=100000 capital, in_24=100 order size, in_11=0 pyramiding, in_15=0.05 commission percent) + Pine qtyPercent=25 input in every cell. Identical for all cells; remains constant unless captain changes strategy properties outside sweep. Runner still supports broker writes when dialog works (fail-loud on rejection).",
+  "ranking_policy": {
+    "primary": "net_pnl at fixed sizing",
+    "gates": "min 10 trades; split-half dependence flagged not winner",
+    "claim": "best on this 365d MES1! window only"
+  },
+  "notes": [
+    "Input keys are Pine variable names; runner verifies by id/name read-back on live entity and fails trial on mismatch. Do not assume - run tv indicator inputs first.",
+    "Stage2-template cells are pre-declared refine grid; prune to best 2-3 families after Stage1 live results before spending Desktop time.",
+    "Stage3 split-half: after Stage1/2, add explicit from/to half-window cells (strategy_set_deep_bt_range) for shortlisted combos; recency cells use last_90_days preset."
+  ],
+  "trials": [
+    {
+      "id": "stage0-15-baseline",
+      "stage": "stage0",
+      "symbol": "MES1!",
+      "timeframe": "15",
+      "range": {
+        "preset": "last_365_days"
+      },
+      "inputs": {
+        "sigDirection": "Same Direction",
+        "useWickFilter": false,
+        "wickMinRatio": 1.0,
+        "useTrendFilter": true,
+        "emaBasis": "Bar",
+        "emaLen": 200,
+        "slMode": "Signal Candle",
+        "atrLen": 14,
+        "atrMult": 1.0,
+        "rr": 2.0,
+        "qtyPercent": 25.0
+      }
+    },
+    {
+      "id": "stage0-60-baseline",
+      "stage": "stage0",
+      "symbol": "MES1!",
+      "timeframe": "60",
+      "range": {
+        "preset": "last_365_days"
+      },
+      "inputs": {
+        "sigDirection": "Same Direction",
+        "useWickFilter": false,
+        "wickMinRatio": 1.0,
+        "useTrendFilter": true,
+        "emaBasis": "Bar",
+        "emaLen": 200,
+        "slMode": "Signal Candle",
+        "atrLen": 14,
+        "atrMult": 1.0,
+        "rr": 2.0,
+        "qtyPercent": 25.0
+      }
+    },
+    {
+      "id": "stage0-240-baseline",
+      "stage": "stage0",
+      "symbol": "MES1!",
+      "timeframe": "240",
+      "range": {
+        "preset": "last_365_days"
+      },
+      "inputs": {
+        "sigDirection": "Same Direction",
+        "useWickFilter": false,
+        "wickMinRatio": 1.0,
+        "useTrendFilter": true,
+        "emaBasis": "Bar",
+        "emaLen": 200,
+        "slMode": "Signal Candle",
+        "atrLen": 14,
+        "atrMult": 1.0,
+        "rr": 2.0,
+        "qtyPercent": 25.0
+      }
+    },
+    {
+      "id": "stage0-D-baseline",
+      "stage": "stage0",
+      "symbol": "MES1!",
+      "timeframe": "D",
+      "range": {
+        "preset": "last_365_days"
+      },
+      "inputs": {
+        "sigDirection": "Same Direction",
+        "useWickFilter": false,
+        "wickMinRatio": 1.0,
+        "useTrendFilter": true,
+        "emaBasis": "Bar",
+        "emaLen": 200,
+        "slMode": "Signal Candle",
+        "atrLen": 14,
+        "atrMult": 1.0,
+        "rr": 2.0,
+        "qtyPercent": 25.0
+      }
+    },
+    {
+      "id": "stage1-15-dir-Any",
+      "stage": "stage1",
+      "symbol": "MES1!",
+      "timeframe": "15",
+      "range": {
+        "preset": "last_365_days"
+      },
+      "inputs": {
+        "sigDirection": "Any",
+        "useWickFilter": false,
+        "wickMinRatio": 1.0,
+        "useTrendFilter": true,
+        "emaBasis": "Bar",
+        "emaLen": 200,
+        "slMode": "Signal Candle",
+        "atrLen": 14,
+        "atrMult": 1.0,
+        "rr": 2.0,
+        "qtyPercent": 25.0
+      }
+    },
+    {
+      "id": "stage1-15-dir-Bullish Only",
+      "stage": "stage1",
+      "symbol": "MES1!",
+      "timeframe": "15",
+      "range": {
+        "preset": "last_365_days"
+      },
+      "inputs": {
+        "sigDirection": "Bullish Only",
+        "useWickFilter": false,
+        "wickMinRatio": 1.0,
+        "useTrendFilter": true,
+        "emaBasis": "Bar",
+        "emaLen": 200,
+        "slMode": "Signal Candle",
+        "atrLen": 14,
+        "atrMult": 1.0,
+        "rr": 2.0,
+        "qtyPercent": 25.0
+      }
+    },
+    {
+      "id": "stage1-15-dir-Bearish Only",
+      "stage": "stage1",
+      "symbol": "MES1!",
+      "timeframe": "15",
+      "range": {
+        "preset": "last_365_days"
+      },
+      "inputs": {
+        "sigDirection": "Bearish Only",
+        "useWickFilter": false,
+        "wickMinRatio": 1.0,
+        "useTrendFilter": true,
+        "emaBasis": "Bar",
+        "emaLen": 200,
+        "slMode": "Signal Candle",
+        "atrLen": 14,
+        "atrMult": 1.0,
+        "rr": 2.0,
+        "qtyPercent": 25.0
+      }
+    },
+    {
+      "id": "stage1-15-wick-1.0",
+      "stage": "stage1",
+      "symbol": "MES1!",
+      "timeframe": "15",
+      "range": {
+        "preset": "last_365_days"
+      },
+      "inputs": {
+        "sigDirection": "Same Direction",
+        "useWickFilter": true,
+        "wickMinRatio": 1.0,
+        "useTrendFilter": true,
+        "emaBasis": "Bar",
+        "emaLen": 200,
+        "slMode": "Signal Candle",
+        "atrLen": 14,
+        "atrMult": 1.0,
+        "rr": 2.0,
+        "qtyPercent": 25.0
+      }
+    },
+    {
+      "id": "stage1-15-trend-off",
+      "stage": "stage1",
+      "symbol": "MES1!",
+      "timeframe": "15",
+      "range": {
+        "preset": "last_365_days"
+      },
+      "inputs": {
+        "sigDirection": "Same Direction",
+        "useWickFilter": false,
+        "wickMinRatio": 1.0,
+        "useTrendFilter": false,
+        "emaBasis": "Bar",
+        "emaLen": 200,
+        "slMode": "Signal Candle",
+        "atrLen": 14,
+        "atrMult": 1.0,
+        "rr": 2.0,
+        "qtyPercent": 25.0
+      }
+    },
+    {
+      "id": "stage1-15-trend-daily200",
+      "stage": "stage1",
+      "symbol": "MES1!",
+      "timeframe": "15",
+      "range": {
+        "preset": "last_365_days"
+      },
+      "inputs": {
+        "sigDirection": "Same Direction",
+        "useWickFilter": false,
+        "wickMinRatio": 1.0,
+        "useTrendFilter": true,
+        "emaBasis": "Daily",
+        "emaLen": 200,
+        "slMode": "Signal Candle",
+        "atrLen": 14,
+        "atrMult": 1.0,
+        "rr": 2.0,
+        "qtyPercent": 25.0
+      }
+    },
+    {
+      "id": "stage1-15-atr-0.75",
+      "stage": "stage1",
+      "symbol": "MES1!",
+      "timeframe": "15",
+      "range": {
+        "preset": "last_365_days"
+      },
+      "inputs": {
+        "sigDirection": "Same Direction",
+        "useWickFilter": false,
+        "wickMinRatio": 1.0,
+        "useTrendFilter": true,
+        "emaBasis": "Bar",
+        "emaLen": 200,
+        "slMode": "ATR Based",
+        "atrLen": 14,
+        "atrMult": 0.75,
+        "rr": 2.0,
+        "qtyPercent": 25.0
+      }
+    },
+    {
+      "id": "stage1-15-atr-1.0",
+      "stage": "stage1",
+      "symbol": "MES1!",
+      "timeframe": "15",
+      "range": {
+        "preset": "last_365_days"
+      },
+      "inputs": {
+        "sigDirection": "Same Direction",
+        "useWickFilter": false,
+        "wickMinRatio": 1.0,
+        "useTrendFilter": true,
+        "emaBasis": "Bar",
+        "emaLen": 200,
+        "slMode": "ATR Based",
+        "atrLen": 14,
+        "atrMult": 1.0,
+        "rr": 2.0,
+        "qtyPercent": 25.0
+      }
+    },
+    {
+      "id": "stage1-15-atr-1.5",
+      "stage": "stage1",
+      "symbol": "MES1!",
+      "timeframe": "15",
+      "range": {
+        "preset": "last_365_days"
+      },
+      "inputs": {
+        "sigDirection": "Same Direction",
+        "useWickFilter": false,
+        "wickMinRatio": 1.0,
+        "useTrendFilter": true,
+        "emaBasis": "Bar",
+        "emaLen": 200,
+        "slMode": "ATR Based",
+        "atrLen": 14,
+        "atrMult": 1.5,
+        "rr": 2.0,
+        "qtyPercent": 25.0
+      }
+    },
+    {
+      "id": "stage1-15-rr-1.5",
+      "stage": "stage1",
+      "symbol": "MES1!",
+      "timeframe": "15",
+      "range": {
+        "preset": "last_365_days"
+      },
+      "inputs": {
+        "sigDirection": "Same Direction",
+        "useWickFilter": false,
+        "wickMinRatio": 1.0,
+        "useTrendFilter": true,
+        "emaBasis": "Bar",
+        "emaLen": 200,
+        "slMode": "Signal Candle",
+        "atrLen": 14,
+        "atrMult": 1.0,
+        "rr": 1.5,
+        "qtyPercent": 25.0
+      }
+    },
+    {
+      "id": "stage1-15-rr-2.5",
+      "stage": "stage1",
+      "symbol": "MES1!",
+      "timeframe": "15",
+      "range": {
+        "preset": "last_365_days"
+      },
+      "inputs": {
+        "sigDirection": "Same Direction",
+        "useWickFilter": false,
+        "wickMinRatio": 1.0,
+        "useTrendFilter": true,
+        "emaBasis": "Bar",
+        "emaLen": 200,
+        "slMode": "Signal Candle",
+        "atrLen": 14,
+        "atrMult": 1.0,
+        "rr": 2.5,
+        "qtyPercent": 25.0
+      }
+    },
+    {
+      "id": "stage1-15-rr-3.0",
+      "stage": "stage1",
+      "symbol": "MES1!",
+      "timeframe": "15",
+      "range": {
+        "preset": "last_365_days"
+      },
+      "inputs": {
+        "sigDirection": "Same Direction",
+        "useWickFilter": false,
+        "wickMinRatio": 1.0,
+        "useTrendFilter": true,
+        "emaBasis": "Bar",
+        "emaLen": 200,
+        "slMode": "Signal Candle",
+        "atrLen": 14,
+        "atrMult": 1.0,
+        "rr": 3.0,
+        "qtyPercent": 25.0
+      }
+    },
+    {
+      "id": "stage1-60-dir-Any",
+      "stage": "stage1",
+      "symbol": "MES1!",
+      "timeframe": "60",
+      "range": {
+        "preset": "last_365_days"
+      },
+      "inputs": {
+        "sigDirection": "Any",
+        "useWickFilter": false,
+        "wickMinRatio": 1.0,
+        "useTrendFilter": true,
+        "emaBasis": "Bar",
+        "emaLen": 200,
+        "slMode": "Signal Candle",
+        "atrLen": 14,
+        "atrMult": 1.0,
+        "rr": 2.0,
+        "qtyPercent": 25.0
+      }
+    },
+    {
+      "id": "stage1-60-dir-Bullish Only",
+      "stage": "stage1",
+      "symbol": "MES1!",
+      "timeframe": "60",
+      "range": {
+        "preset": "last_365_days"
+      },
+      "inputs": {
+        "sigDirection": "Bullish Only",
+        "useWickFilter": false,
+        "wickMinRatio": 1.0,
+        "useTrendFilter": true,
+        "emaBasis": "Bar",
+        "emaLen": 200,
+        "slMode": "Signal Candle",
+        "atrLen": 14,
+        "atrMult": 1.0,
+        "rr": 2.0,
+        "qtyPercent": 25.0
+      }
+    },
+    {
+      "id": "stage1-60-dir-Bearish Only",
+      "stage": "stage1",
+      "symbol": "MES1!",
+      "timeframe": "60",
+      "range": {
+        "preset": "last_365_days"
+      },
+      "inputs": {
+        "sigDirection": "Bearish Only",
+        "useWickFilter": false,
+        "wickMinRatio": 1.0,
+        "useTrendFilter": true,
+        "emaBasis": "Bar",
+        "emaLen": 200,
+        "slMode": "Signal Candle",
+        "atrLen": 14,
+        "atrMult": 1.0,
+        "rr": 2.0,
+        "qtyPercent": 25.0
+      }
+    },
+    {
+      "id": "stage1-60-wick-1.0",
+      "stage": "stage1",
+      "symbol": "MES1!",
+      "timeframe": "60",
+      "range": {
+        "preset": "last_365_days"
+      },
+      "inputs": {
+        "sigDirection": "Same Direction",
+        "useWickFilter": true,
+        "wickMinRatio": 1.0,
+        "useTrendFilter": true,
+        "emaBasis": "Bar",
+        "emaLen": 200,
+        "slMode": "Signal Candle",
+        "atrLen": 14,
+        "atrMult": 1.0,
+        "rr": 2.0,
+        "qtyPercent": 25.0
+      }
+    },
+    {
+      "id": "stage1-60-trend-off",
+      "stage": "stage1",
+      "symbol": "MES1!",
+      "timeframe": "60",
+      "range": {
+        "preset": "last_365_days"
+      },
+      "inputs": {
+        "sigDirection": "Same Direction",
+        "useWickFilter": false,
+        "wickMinRatio": 1.0,
+        "useTrendFilter": false,
+        "emaBasis": "Bar",
+        "emaLen": 200,
+        "slMode": "Signal Candle",
+        "atrLen": 14,
+        "atrMult": 1.0,
+        "rr": 2.0,
+        "qtyPercent": 25.0
+      }
+    },
+    {
+      "id": "stage1-60-trend-daily200",
+      "stage": "stage1",
+      "symbol": "MES1!",
+      "timeframe": "60",
+      "range": {
+        "preset": "last_365_days"
+      },
+      "inputs": {
+        "sigDirection": "Same Direction",
+        "useWickFilter": false,
+        "wickMinRatio": 1.0,
+        "useTrendFilter": true,
+        "emaBasis": "Daily",
+        "emaLen": 200,
+        "slMode": "Signal Candle",
+        "atrLen": 14,
+        "atrMult": 1.0,
+        "rr": 2.0,
+        "qtyPercent": 25.0
+      }
+    },
+    {
+      "id": "stage1-60-atr-0.75",
+      "stage": "stage1",
+      "symbol": "MES1!",
+      "timeframe": "60",
+      "range": {
+        "preset": "last_365_days"
+      },
+      "inputs": {
+        "sigDirection": "Same Direction",
+        "useWickFilter": false,
+        "wickMinRatio": 1.0,
+        "useTrendFilter": true,
+        "emaBasis": "Bar",
+        "emaLen": 200,
+        "slMode": "ATR Based",
+        "atrLen": 14,
+        "atrMult": 0.75,
+        "rr": 2.0,
+        "qtyPercent": 25.0
+      }
+    },
+    {
+      "id": "stage1-60-atr-1.0",
+      "stage": "stage1",
+      "symbol": "MES1!",
+      "timeframe": "60",
+      "range": {
+        "preset": "last_365_days"
+      },
+      "inputs": {
+        "sigDirection": "Same Direction",
+        "useWickFilter": false,
+        "wickMinRatio": 1.0,
+        "useTrendFilter": true,
+        "emaBasis": "Bar",
+        "emaLen": 200,
+        "slMode": "ATR Based",
+        "atrLen": 14,
+        "atrMult": 1.0,
+        "rr": 2.0,
+        "qtyPercent": 25.0
+      }
+    },
+    {
+      "id": "stage1-60-atr-1.5",
+      "stage": "stage1",
+      "symbol": "MES1!",
+      "timeframe": "60",
+      "range": {
+        "preset": "last_365_days"
+      },
+      "inputs": {
+        "sigDirection": "Same Direction",
+        "useWickFilter": false,
+        "wickMinRatio": 1.0,
+        "useTrendFilter": true,
+        "emaBasis": "Bar",
+        "emaLen": 200,
+        "slMode": "ATR Based",
+        "atrLen": 14,
+        "atrMult": 1.5,
+        "rr": 2.0,
+        "qtyPercent": 25.0
+      }
+    },
+    {
+      "id": "stage1-60-rr-1.5",
+      "stage": "stage1",
+      "symbol": "MES1!",
+      "timeframe": "60",
+      "range": {
+        "preset": "last_365_days"
+      },
+      "inputs": {
+        "sigDirection": "Same Direction",
+        "useWickFilter": false,
+        "wickMinRatio": 1.0,
+        "useTrendFilter": true,
+        "emaBasis": "Bar",
+        "emaLen": 200,
+        "slMode": "Signal Candle",
+        "atrLen": 14,
+        "atrMult": 1.0,
+        "rr": 1.5,
+        "qtyPercent": 25.0
+      }
+    },
+    {
+      "id": "stage1-60-rr-2.5",
+      "stage": "stage1",
+      "symbol": "MES1!",
+      "timeframe": "60",
+      "range": {
+        "preset": "last_365_days"
+      },
+      "inputs": {
+        "sigDirection": "Same Direction",
+        "useWickFilter": false,
+        "wickMinRatio": 1.0,
+        "useTrendFilter": true,
+        "emaBasis": "Bar",
+        "emaLen": 200,
+        "slMode": "Signal Candle",
+        "atrLen": 14,
+        "atrMult": 1.0,
+        "rr": 2.5,
+        "qtyPercent": 25.0
+      }
+    },
+    {
+      "id": "stage1-60-rr-3.0",
+      "stage": "stage1",
+      "symbol": "MES1!",
+      "timeframe": "60",
+      "range": {
+        "preset": "last_365_days"
+      },
+      "inputs": {
+        "sigDirection": "Same Direction",
+        "useWickFilter": false,
+        "wickMinRatio": 1.0,
+        "useTrendFilter": true,
+        "emaBasis": "Bar",
+        "emaLen": 200,
+        "slMode": "Signal Candle",
+        "atrLen": 14,
+        "atrMult": 1.0,
+        "rr": 3.0,
+        "qtyPercent": 25.0
+      }
+    },
+    {
+      "id": "stage1-240-dir-Any",
+      "stage": "stage1",
+      "symbol": "MES1!",
+      "timeframe": "240",
+      "range": {
+        "preset": "last_365_days"
+      },
+      "inputs": {
+        "sigDirection": "Any",
+        "useWickFilter": false,
+        "wickMinRatio": 1.0,
+        "useTrendFilter": true,
+        "emaBasis": "Bar",
+        "emaLen": 200,
+        "slMode": "Signal Candle",
+        "atrLen": 14,
+        "atrMult": 1.0,
+        "rr": 2.0,
+        "qtyPercent": 25.0
+      }
+    },
+    {
+      "id": "stage1-240-dir-Bullish Only",
+      "stage": "stage1",
+      "symbol": "MES1!",
+      "timeframe": "240",
+      "range": {
+        "preset": "last_365_days"
+      },
+      "inputs": {
+        "sigDirection": "Bullish Only",
+        "useWickFilter": false,
+        "wickMinRatio": 1.0,
+        "useTrendFilter": true,
+        "emaBasis": "Bar",
+        "emaLen": 200,
+        "slMode": "Signal Candle",
+        "atrLen": 14,
+        "atrMult": 1.0,
+        "rr": 2.0,
+        "qtyPercent": 25.0
+      }
+    },
+    {
+      "id": "stage1-240-dir-Bearish Only",
+      "stage": "stage1",
+      "symbol": "MES1!",
+      "timeframe": "240",
+      "range": {
+        "preset": "last_365_days"
+      },
+      "inputs": {
+        "sigDirection": "Bearish Only",
+        "useWickFilter": false,
+        "wickMinRatio": 1.0,
+        "useTrendFilter": true,
+        "emaBasis": "Bar",
+        "emaLen": 200,
+        "slMode": "Signal Candle",
+        "atrLen": 14,
+        "atrMult": 1.0,
+        "rr": 2.0,
+        "qtyPercent": 25.0
+      }
+    },
+    {
+      "id": "stage1-240-wick-1.0",
+      "stage": "stage1",
+      "symbol": "MES1!",
+      "timeframe": "240",
+      "range": {
+        "preset": "last_365_days"
+      },
+      "inputs": {
+        "sigDirection": "Same Direction",
+        "useWickFilter": true,
+        "wickMinRatio": 1.0,
+        "useTrendFilter": true,
+        "emaBasis": "Bar",
+        "emaLen": 200,
+        "slMode": "Signal Candle",
+        "atrLen": 14,
+        "atrMult": 1.0,
+        "rr": 2.0,
+        "qtyPercent": 25.0
+      }
+    },
+    {
+      "id": "stage1-240-trend-off",
+      "stage": "stage1",
+      "symbol": "MES1!",
+      "timeframe": "240",
+      "range": {
+        "preset": "last_365_days"
+      },
+      "inputs": {
+        "sigDirection": "Same Direction",
+        "useWickFilter": false,
+        "wickMinRatio": 1.0,
+        "useTrendFilter": false,
+        "emaBasis": "Bar",
+        "emaLen": 200,
+        "slMode": "Signal Candle",
+        "atrLen": 14,
+        "atrMult": 1.0,
+        "rr": 2.0,
+        "qtyPercent": 25.0
+      }
+    },
+    {
+      "id": "stage1-240-trend-daily200",
+      "stage": "stage1",
+      "symbol": "MES1!",
+      "timeframe": "240",
+      "range": {
+        "preset": "last_365_days"
+      },
+      "inputs": {
+        "sigDirection": "Same Direction",
+        "useWickFilter": false,
+        "wickMinRatio": 1.0,
+        "useTrendFilter": true,
+        "emaBasis": "Daily",
+        "emaLen": 200,
+        "slMode": "Signal Candle",
+        "atrLen": 14,
+        "atrMult": 1.0,
+        "rr": 2.0,
+        "qtyPercent": 25.0
+      }
+    },
+    {
+      "id": "stage1-240-atr-0.75",
+      "stage": "stage1",
+      "symbol": "MES1!",
+      "timeframe": "240",
+      "range": {
+        "preset": "last_365_days"
+      },
+      "inputs": {
+        "sigDirection": "Same Direction",
+        "useWickFilter": false,
+        "wickMinRatio": 1.0,
+        "useTrendFilter": true,
+        "emaBasis": "Bar",
+        "emaLen": 200,
+        "slMode": "ATR Based",
+        "atrLen": 14,
+        "atrMult": 0.75,
+        "rr": 2.0,
+        "qtyPercent": 25.0
+      }
+    },
+    {
+      "id": "stage1-240-atr-1.0",
+      "stage": "stage1",
+      "symbol": "MES1!",
+      "timeframe": "240",
+      "range": {
+        "preset": "last_365_days"
+      },
+      "inputs": {
+        "sigDirection": "Same Direction",
+        "useWickFilter": false,
+        "wickMinRatio": 1.0,
+        "useTrendFilter": true,
+        "emaBasis": "Bar",
+        "emaLen": 200,
+        "slMode": "ATR Based",
+        "atrLen": 14,
+        "atrMult": 1.0,
+        "rr": 2.0,
+        "qtyPercent": 25.0
+      }
+    },
+    {
+      "id": "stage1-240-atr-1.5",
+      "stage": "stage1",
+      "symbol": "MES1!",
+      "timeframe": "240",
+      "range": {
+        "preset": "last_365_days"
+      },
+      "inputs": {
+        "sigDirection": "Same Direction",
+        "useWickFilter": false,
+        "wickMinRatio": 1.0,
+        "useTrendFilter": true,
+        "emaBasis": "Bar",
+        "emaLen": 200,
+        "slMode": "ATR Based",
+        "atrLen": 14,
+        "atrMult": 1.5,
+        "rr": 2.0,
+        "qtyPercent": 25.0
+      }
+    },
+    {
+      "id": "stage1-240-rr-1.5",
+      "stage": "stage1",
+      "symbol": "MES1!",
+      "timeframe": "240",
+      "range": {
+        "preset": "last_365_days"
+      },
+      "inputs": {
+        "sigDirection": "Same Direction",
+        "useWickFilter": false,
+        "wickMinRatio": 1.0,
+        "useTrendFilter": true,
+        "emaBasis": "Bar",
+        "emaLen": 200,
+        "slMode": "Signal Candle",
+        "atrLen": 14,
+        "atrMult": 1.0,
+        "rr": 1.5,
+        "qtyPercent": 25.0
+      }
+    },
+    {
+      "id": "stage1-240-rr-2.5",
+      "stage": "stage1",
+      "symbol": "MES1!",
+      "timeframe": "240",
+      "range": {
+        "preset": "last_365_days"
+      },
+      "inputs": {
+        "sigDirection": "Same Direction",
+        "useWickFilter": false,
+        "wickMinRatio": 1.0,
+        "useTrendFilter": true,
+        "emaBasis": "Bar",
+        "emaLen": 200,
+        "slMode": "Signal Candle",
+        "atrLen": 14,
+        "atrMult": 1.0,
+        "rr": 2.5,
+        "qtyPercent": 25.0
+      }
+    },
+    {
+      "id": "stage1-240-rr-3.0",
+      "stage": "stage1",
+      "symbol": "MES1!",
+      "timeframe": "240",
+      "range": {
+        "preset": "last_365_days"
+      },
+      "inputs": {
+        "sigDirection": "Same Direction",
+        "useWickFilter": false,
+        "wickMinRatio": 1.0,
+        "useTrendFilter": true,
+        "emaBasis": "Bar",
+        "emaLen": 200,
+        "slMode": "Signal Candle",
+        "atrLen": 14,
+        "atrMult": 1.0,
+        "rr": 3.0,
+        "qtyPercent": 25.0
+      }
+    },
+    {
+      "id": "stage2-template-15-ema-100",
+      "stage": "stage2-template",
+      "symbol": "MES1!",
+      "timeframe": "15",
+      "range": {
+        "preset": "last_365_days"
+      },
+      "inputs": {
+        "sigDirection": "Same Direction",
+        "useWickFilter": false,
+        "wickMinRatio": 1.0,
+        "useTrendFilter": true,
+        "emaBasis": "Bar",
+        "emaLen": 100,
+        "slMode": "Signal Candle",
+        "atrLen": 14,
+        "atrMult": 1.0,
+        "rr": 2.0,
+        "qtyPercent": 25.0
+      }
+    },
+    {
+      "id": "stage2-template-15-ema-150",
+      "stage": "stage2-template",
+      "symbol": "MES1!",
+      "timeframe": "15",
+      "range": {
+        "preset": "last_365_days"
+      },
+      "inputs": {
+        "sigDirection": "Same Direction",
+        "useWickFilter": false,
+        "wickMinRatio": 1.0,
+        "useTrendFilter": true,
+        "emaBasis": "Bar",
+        "emaLen": 150,
+        "slMode": "Signal Candle",
+        "atrLen": 14,
+        "atrMult": 1.0,
+        "rr": 2.0,
+        "qtyPercent": 25.0
+      }
+    },
+    {
+      "id": "stage2-template-15-ema-250",
+      "stage": "stage2-template",
+      "symbol": "MES1!",
+      "timeframe": "15",
+      "range": {
+        "preset": "last_365_days"
+      },
+      "inputs": {
+        "sigDirection": "Same Direction",
+        "useWickFilter": false,
+        "wickMinRatio": 1.0,
+        "useTrendFilter": true,
+        "emaBasis": "Bar",
+        "emaLen": 250,
+        "slMode": "Signal Candle",
+        "atrLen": 14,
+        "atrMult": 1.0,
+        "rr": 2.0,
+        "qtyPercent": 25.0
+      }
+    },
+    {
+      "id": "stage2-template-15-rr-fine-1.25",
+      "stage": "stage2-template",
+      "symbol": "MES1!",
+      "timeframe": "15",
+      "range": {
+        "preset": "last_365_days"
+      },
+      "inputs": {
+        "sigDirection": "Same Direction",
+        "useWickFilter": false,
+        "wickMinRatio": 1.0,
+        "useTrendFilter": true,
+        "emaBasis": "Bar",
+        "emaLen": 200,
+        "slMode": "Signal Candle",
+        "atrLen": 14,
+        "atrMult": 1.0,
+        "rr": 1.25,
+        "qtyPercent": 25.0
+      }
+    },
+    {
+      "id": "stage2-template-15-rr-fine-1.75",
+      "stage": "stage2-template",
+      "symbol": "MES1!",
+      "timeframe": "15",
+      "range": {
+        "preset": "last_365_days"
+      },
+      "inputs": {
+        "sigDirection": "Same Direction",
+        "useWickFilter": false,
+        "wickMinRatio": 1.0,
+        "useTrendFilter": true,
+        "emaBasis": "Bar",
+        "emaLen": 200,
+        "slMode": "Signal Candle",
+        "atrLen": 14,
+        "atrMult": 1.0,
+        "rr": 1.75,
+        "qtyPercent": 25.0
+      }
+    },
+    {
+      "id": "stage2-template-15-rr-fine-2.25",
+      "stage": "stage2-template",
+      "symbol": "MES1!",
+      "timeframe": "15",
+      "range": {
+        "preset": "last_365_days"
+      },
+      "inputs": {
+        "sigDirection": "Same Direction",
+        "useWickFilter": false,
+        "wickMinRatio": 1.0,
+        "useTrendFilter": true,
+        "emaBasis": "Bar",
+        "emaLen": 200,
+        "slMode": "Signal Candle",
+        "atrLen": 14,
+        "atrMult": 1.0,
+        "rr": 2.25,
+        "qtyPercent": 25.0
+      }
+    },
+    {
+      "id": "stage2-template-15-rr-fine-3.5",
+      "stage": "stage2-template",
+      "symbol": "MES1!",
+      "timeframe": "15",
+      "range": {
+        "preset": "last_365_days"
+      },
+      "inputs": {
+        "sigDirection": "Same Direction",
+        "useWickFilter": false,
+        "wickMinRatio": 1.0,
+        "useTrendFilter": true,
+        "emaBasis": "Bar",
+        "emaLen": 200,
+        "slMode": "Signal Candle",
+        "atrLen": 14,
+        "atrMult": 1.0,
+        "rr": 3.5,
+        "qtyPercent": 25.0
+      }
+    },
+    {
+      "id": "stage2-template-15-atr10-0.75",
+      "stage": "stage2-template",
+      "symbol": "MES1!",
+      "timeframe": "15",
+      "range": {
+        "preset": "last_365_days"
+      },
+      "inputs": {
+        "sigDirection": "Same Direction",
+        "useWickFilter": false,
+        "wickMinRatio": 1.0,
+        "useTrendFilter": true,
+        "emaBasis": "Bar",
+        "emaLen": 200,
+        "slMode": "ATR Based",
+        "atrLen": 10,
+        "atrMult": 0.75,
+        "rr": 2.0,
+        "qtyPercent": 25.0
+      }
+    },
+    {
+      "id": "stage2-template-15-atr10-1.0",
+      "stage": "stage2-template",
+      "symbol": "MES1!",
+      "timeframe": "15",
+      "range": {
+        "preset": "last_365_days"
+      },
+      "inputs": {
+        "sigDirection": "Same Direction",
+        "useWickFilter": false,
+        "wickMinRatio": 1.0,
+        "useTrendFilter": true,
+        "emaBasis": "Bar",
+        "emaLen": 200,
+        "slMode": "ATR Based",
+        "atrLen": 10,
+        "atrMult": 1.0,
+        "rr": 2.0,
+        "qtyPercent": 25.0
+      }
+    },
+    {
+      "id": "stage2-template-15-atr10-1.5",
+      "stage": "stage2-template",
+      "symbol": "MES1!",
+      "timeframe": "15",
+      "range": {
+        "preset": "last_365_days"
+      },
+      "inputs": {
+        "sigDirection": "Same Direction",
+        "useWickFilter": false,
+        "wickMinRatio": 1.0,
+        "useTrendFilter": true,
+        "emaBasis": "Bar",
+        "emaLen": 200,
+        "slMode": "ATR Based",
+        "atrLen": 10,
+        "atrMult": 1.5,
+        "rr": 2.0,
+        "qtyPercent": 25.0
+      }
+    },
+    {
+      "id": "stage2-template-15-atr20-0.75",
+      "stage": "stage2-template",
+      "symbol": "MES1!",
+      "timeframe": "15",
+      "range": {
+        "preset": "last_365_days"
+      },
+      "inputs": {
+        "sigDirection": "Same Direction",
+        "useWickFilter": false,
+        "wickMinRatio": 1.0,
+        "useTrendFilter": true,
+        "emaBasis": "Bar",
+        "emaLen": 200,
+        "slMode": "ATR Based",
+        "atrLen": 20,
+        "atrMult": 0.75,
+        "rr": 2.0,
+        "qtyPercent": 25.0
+      }
+    },
+    {
+      "id": "stage2-template-15-atr20-1.0",
+      "stage": "stage2-template",
+      "symbol": "MES1!",
+      "timeframe": "15",
+      "range": {
+        "preset": "last_365_days"
+      },
+      "inputs": {
+        "sigDirection": "Same Direction",
+        "useWickFilter": false,
+        "wickMinRatio": 1.0,
+        "useTrendFilter": true,
+        "emaBasis": "Bar",
+        "emaLen": 200,
+        "slMode": "ATR Based",
+        "atrLen": 20,
+        "atrMult": 1.0,
+        "rr": 2.0,
+        "qtyPercent": 25.0
+      }
+    },
+    {
+      "id": "stage2-template-15-atr20-1.5",
+      "stage": "stage2-template",
+      "symbol": "MES1!",
+      "timeframe": "15",
+      "range": {
+        "preset": "last_365_days"
+      },
+      "inputs": {
+        "sigDirection": "Same Direction",
+        "useWickFilter": false,
+        "wickMinRatio": 1.0,
+        "useTrendFilter": true,
+        "emaBasis": "Bar",
+        "emaLen": 200,
+        "slMode": "ATR Based",
+        "atrLen": 20,
+        "atrMult": 1.5,
+        "rr": 2.0,
+        "qtyPercent": 25.0
+      }
+    },
+    {
+      "id": "stage2-template-15-wick-0.5",
+      "stage": "stage2-template",
+      "symbol": "MES1!",
+      "timeframe": "15",
+      "range": {
+        "preset": "last_365_days"
+      },
+      "inputs": {
+        "sigDirection": "Same Direction",
+        "useWickFilter": true,
+        "wickMinRatio": 0.5,
+        "useTrendFilter": true,
+        "emaBasis": "Bar",
+        "emaLen": 200,
+        "slMode": "Signal Candle",
+        "atrLen": 14,
+        "atrMult": 1.0,
+        "rr": 2.0,
+        "qtyPercent": 25.0
+      }
+    },
+    {
+      "id": "stage2-template-15-wick-1.5",
+      "stage": "stage2-template",
+      "symbol": "MES1!",
+      "timeframe": "15",
+      "range": {
+        "preset": "last_365_days"
+      },
+      "inputs": {
+        "sigDirection": "Same Direction",
+        "useWickFilter": true,
+        "wickMinRatio": 1.5,
+        "useTrendFilter": true,
+        "emaBasis": "Bar",
+        "emaLen": 200,
+        "slMode": "Signal Candle",
+        "atrLen": 14,
+        "atrMult": 1.0,
+        "rr": 2.0,
+        "qtyPercent": 25.0
+      }
+    },
+    {
+      "id": "stage2-template-60-ema-100",
+      "stage": "stage2-template",
+      "symbol": "MES1!",
+      "timeframe": "60",
+      "range": {
+        "preset": "last_365_days"
+      },
+      "inputs": {
+        "sigDirection": "Same Direction",
+        "useWickFilter": false,
+        "wickMinRatio": 1.0,
+        "useTrendFilter": true,
+        "emaBasis": "Bar",
+        "emaLen": 100,
+        "slMode": "Signal Candle",
+        "atrLen": 14,
+        "atrMult": 1.0,
+        "rr": 2.0,
+        "qtyPercent": 25.0
+      }
+    },
+    {
+      "id": "stage2-template-60-ema-150",
+      "stage": "stage2-template",
+      "symbol": "MES1!",
+      "timeframe": "60",
+      "range": {
+        "preset": "last_365_days"
+      },
+      "inputs": {
+        "sigDirection": "Same Direction",
+        "useWickFilter": false,
+        "wickMinRatio": 1.0,
+        "useTrendFilter": true,
+        "emaBasis": "Bar",
+        "emaLen": 150,
+        "slMode": "Signal Candle",
+        "atrLen": 14,
+        "atrMult": 1.0,
+        "rr": 2.0,
+        "qtyPercent": 25.0
+      }
+    },
+    {
+      "id": "stage2-template-60-ema-250",
+      "stage": "stage2-template",
+      "symbol": "MES1!",
+      "timeframe": "60",
+      "range": {
+        "preset": "last_365_days"
+      },
+      "inputs": {
+        "sigDirection": "Same Direction",
+        "useWickFilter": false,
+        "wickMinRatio": 1.0,
+        "useTrendFilter": true,
+        "emaBasis": "Bar",
+        "emaLen": 250,
+        "slMode": "Signal Candle",
+        "atrLen": 14,
+        "atrMult": 1.0,
+        "rr": 2.0,
+        "qtyPercent": 25.0
+      }
+    },
+    {
+      "id": "stage2-template-60-rr-fine-1.25",
+      "stage": "stage2-template",
+      "symbol": "MES1!",
+      "timeframe": "60",
+      "range": {
+        "preset": "last_365_days"
+      },
+      "inputs": {
+        "sigDirection": "Same Direction",
+        "useWickFilter": false,
+        "wickMinRatio": 1.0,
+        "useTrendFilter": true,
+        "emaBasis": "Bar",
+        "emaLen": 200,
+        "slMode": "Signal Candle",
+        "atrLen": 14,
+        "atrMult": 1.0,
+        "rr": 1.25,
+        "qtyPercent": 25.0
+      }
+    },
+    {
+      "id": "stage2-template-60-rr-fine-1.75",
+      "stage": "stage2-template",
+      "symbol": "MES1!",
+      "timeframe": "60",
+      "range": {
+        "preset": "last_365_days"
+      },
+      "inputs": {
+        "sigDirection": "Same Direction",
+        "useWickFilter": false,
+        "wickMinRatio": 1.0,
+        "useTrendFilter": true,
+        "emaBasis": "Bar",
+        "emaLen": 200,
+        "slMode": "Signal Candle",
+        "atrLen": 14,
+        "atrMult": 1.0,
+        "rr": 1.75,
+        "qtyPercent": 25.0
+      }
+    },
+    {
+      "id": "stage2-template-60-rr-fine-2.25",
+      "stage": "stage2-template",
+      "symbol": "MES1!",
+      "timeframe": "60",
+      "range": {
+        "preset": "last_365_days"
+      },
+      "inputs": {
+        "sigDirection": "Same Direction",
+        "useWickFilter": false,
+        "wickMinRatio": 1.0,
+        "useTrendFilter": true,
+        "emaBasis": "Bar",
+        "emaLen": 200,
+        "slMode": "Signal Candle",
+        "atrLen": 14,
+        "atrMult": 1.0,
+        "rr": 2.25,
+        "qtyPercent": 25.0
+      }
+    },
+    {
+      "id": "stage2-template-60-rr-fine-3.5",
+      "stage": "stage2-template",
+      "symbol": "MES1!",
+      "timeframe": "60",
+      "range": {
+        "preset": "last_365_days"
+      },
+      "inputs": {
+        "sigDirection": "Same Direction",
+        "useWickFilter": false,
+        "wickMinRatio": 1.0,
+        "useTrendFilter": true,
+        "emaBasis": "Bar",
+        "emaLen": 200,
+        "slMode": "Signal Candle",
+        "atrLen": 14,
+        "atrMult": 1.0,
+        "rr": 3.5,
+        "qtyPercent": 25.0
+      }
+    },
+    {
+      "id": "stage2-template-60-atr10-0.75",
+      "stage": "stage2-template",
+      "symbol": "MES1!",
+      "timeframe": "60",
+      "range": {
+        "preset": "last_365_days"
+      },
+      "inputs": {
+        "sigDirection": "Same Direction",
+        "useWickFilter": false,
+        "wickMinRatio": 1.0,
+        "useTrendFilter": true,
+        "emaBasis": "Bar",
+        "emaLen": 200,
+        "slMode": "ATR Based",
+        "atrLen": 10,
+        "atrMult": 0.75,
+        "rr": 2.0,
+        "qtyPercent": 25.0
+      }
+    },
+    {
+      "id": "stage2-template-60-atr10-1.0",
+      "stage": "stage2-template",
+      "symbol": "MES1!",
+      "timeframe": "60",
+      "range": {
+        "preset": "last_365_days"
+      },
+      "inputs": {
+        "sigDirection": "Same Direction",
+        "useWickFilter": false,
+        "wickMinRatio": 1.0,
+        "useTrendFilter": true,
+        "emaBasis": "Bar",
+        "emaLen": 200,
+        "slMode": "ATR Based",
+        "atrLen": 10,
+        "atrMult": 1.0,
+        "rr": 2.0,
+        "qtyPercent": 25.0
+      }
+    },
+    {
+      "id": "stage2-template-60-atr10-1.5",
+      "stage": "stage2-template",
+      "symbol": "MES1!",
+      "timeframe": "60",
+      "range": {
+        "preset": "last_365_days"
+      },
+      "inputs": {
+        "sigDirection": "Same Direction",
+        "useWickFilter": false,
+        "wickMinRatio": 1.0,
+        "useTrendFilter": true,
+        "emaBasis": "Bar",
+        "emaLen": 200,
+        "slMode": "ATR Based",
+        "atrLen": 10,
+        "atrMult": 1.5,
+        "rr": 2.0,
+        "qtyPercent": 25.0
+      }
+    },
+    {
+      "id": "stage2-template-60-atr20-0.75",
+      "stage": "stage2-template",
+      "symbol": "MES1!",
+      "timeframe": "60",
+      "range": {
+        "preset": "last_365_days"
+      },
+      "inputs": {
+        "sigDirection": "Same Direction",
+        "useWickFilter": false,
+        "wickMinRatio": 1.0,
+        "useTrendFilter": true,
+        "emaBasis": "Bar",
+        "emaLen": 200,
+        "slMode": "ATR Based",
+        "atrLen": 20,
+        "atrMult": 0.75,
+        "rr": 2.0,
+        "qtyPercent": 25.0
+      }
+    },
+    {
+      "id": "stage2-template-60-atr20-1.0",
+      "stage": "stage2-template",
+      "symbol": "MES1!",
+      "timeframe": "60",
+      "range": {
+        "preset": "last_365_days"
+      },
+      "inputs": {
+        "sigDirection": "Same Direction",
+        "useWickFilter": false,
+        "wickMinRatio": 1.0,
+        "useTrendFilter": true,
+        "emaBasis": "Bar",
+        "emaLen": 200,
+        "slMode": "ATR Based",
+        "atrLen": 20,
+        "atrMult": 1.0,
+        "rr": 2.0,
+        "qtyPercent": 25.0
+      }
+    },
+    {
+      "id": "stage2-template-60-atr20-1.5",
+      "stage": "stage2-template",
+      "symbol": "MES1!",
+      "timeframe": "60",
+      "range": {
+        "preset": "last_365_days"
+      },
+      "inputs": {
+        "sigDirection": "Same Direction",
+        "useWickFilter": false,
+        "wickMinRatio": 1.0,
+        "useTrendFilter": true,
+        "emaBasis": "Bar",
+        "emaLen": 200,
+        "slMode": "ATR Based",
+        "atrLen": 20,
+        "atrMult": 1.5,
+        "rr": 2.0,
+        "qtyPercent": 25.0
+      }
+    },
+    {
+      "id": "stage2-template-60-wick-0.5",
+      "stage": "stage2-template",
+      "symbol": "MES1!",
+      "timeframe": "60",
+      "range": {
+        "preset": "last_365_days"
+      },
+      "inputs": {
+        "sigDirection": "Same Direction",
+        "useWickFilter": true,
+        "wickMinRatio": 0.5,
+        "useTrendFilter": true,
+        "emaBasis": "Bar",
+        "emaLen": 200,
+        "slMode": "Signal Candle",
+        "atrLen": 14,
+        "atrMult": 1.0,
+        "rr": 2.0,
+        "qtyPercent": 25.0
+      }
+    },
+    {
+      "id": "stage2-template-60-wick-1.5",
+      "stage": "stage2-template",
+      "symbol": "MES1!",
+      "timeframe": "60",
+      "range": {
+        "preset": "last_365_days"
+      },
+      "inputs": {
+        "sigDirection": "Same Direction",
+        "useWickFilter": true,
+        "wickMinRatio": 1.5,
+        "useTrendFilter": true,
+        "emaBasis": "Bar",
+        "emaLen": 200,
+        "slMode": "Signal Candle",
+        "atrLen": 14,
+        "atrMult": 1.0,
+        "rr": 2.0,
+        "qtyPercent": 25.0
+      }
+    },
+    {
+      "id": "stage2-template-240-ema-100",
+      "stage": "stage2-template",
+      "symbol": "MES1!",
+      "timeframe": "240",
+      "range": {
+        "preset": "last_365_days"
+      },
+      "inputs": {
+        "sigDirection": "Same Direction",
+        "useWickFilter": false,
+        "wickMinRatio": 1.0,
+        "useTrendFilter": true,
+        "emaBasis": "Bar",
+        "emaLen": 100,
+        "slMode": "Signal Candle",
+        "atrLen": 14,
+        "atrMult": 1.0,
+        "rr": 2.0,
+        "qtyPercent": 25.0
+      }
+    },
+    {
+      "id": "stage2-template-240-ema-150",
+      "stage": "stage2-template",
+      "symbol": "MES1!",
+      "timeframe": "240",
+      "range": {
+        "preset": "last_365_days"
+      },
+      "inputs": {
+        "sigDirection": "Same Direction",
+        "useWickFilter": false,
+        "wickMinRatio": 1.0,
+        "useTrendFilter": true,
+        "emaBasis": "Bar",
+        "emaLen": 150,
+        "slMode": "Signal Candle",
+        "atrLen": 14,
+        "atrMult": 1.0,
+        "rr": 2.0,
+        "qtyPercent": 25.0
+      }
+    },
+    {
+      "id": "stage2-template-240-ema-250",
+      "stage": "stage2-template",
+      "symbol": "MES1!",
+      "timeframe": "240",
+      "range": {
+        "preset": "last_365_days"
+      },
+      "inputs": {
+        "sigDirection": "Same Direction",
+        "useWickFilter": false,
+        "wickMinRatio": 1.0,
+        "useTrendFilter": true,
+        "emaBasis": "Bar",
+        "emaLen": 250,
+        "slMode": "Signal Candle",
+        "atrLen": 14,
+        "atrMult": 1.0,
+        "rr": 2.0,
+        "qtyPercent": 25.0
+      }
+    },
+    {
+      "id": "stage2-template-240-rr-fine-1.25",
+      "stage": "stage2-template",
+      "symbol": "MES1!",
+      "timeframe": "240",
+      "range": {
+        "preset": "last_365_days"
+      },
+      "inputs": {
+        "sigDirection": "Same Direction",
+        "useWickFilter": false,
+        "wickMinRatio": 1.0,
+        "useTrendFilter": true,
+        "emaBasis": "Bar",
+        "emaLen": 200,
+        "slMode": "Signal Candle",
+        "atrLen": 14,
+        "atrMult": 1.0,
+        "rr": 1.25,
+        "qtyPercent": 25.0
+      }
+    },
+    {
+      "id": "stage2-template-240-rr-fine-1.75",
+      "stage": "stage2-template",
+      "symbol": "MES1!",
+      "timeframe": "240",
+      "range": {
+        "preset": "last_365_days"
+      },
+      "inputs": {
+        "sigDirection": "Same Direction",
+        "useWickFilter": false,
+        "wickMinRatio": 1.0,
+        "useTrendFilter": true,
+        "emaBasis": "Bar",
+        "emaLen": 200,
+        "slMode": "Signal Candle",
+        "atrLen": 14,
+        "atrMult": 1.0,
+        "rr": 1.75,
+        "qtyPercent": 25.0
+      }
+    },
+    {
+      "id": "stage2-template-240-rr-fine-2.25",
+      "stage": "stage2-template",
+      "symbol": "MES1!",
+      "timeframe": "240",
+      "range": {
+        "preset": "last_365_days"
+      },
+      "inputs": {
+        "sigDirection": "Same Direction",
+        "useWickFilter": false,
+        "wickMinRatio": 1.0,
+        "useTrendFilter": true,
+        "emaBasis": "Bar",
+        "emaLen": 200,
+        "slMode": "Signal Candle",
+        "atrLen": 14,
+        "atrMult": 1.0,
+        "rr": 2.25,
+        "qtyPercent": 25.0
+      }
+    },
+    {
+      "id": "stage2-template-240-rr-fine-3.5",
+      "stage": "stage2-template",
+      "symbol": "MES1!",
+      "timeframe": "240",
+      "range": {
+        "preset": "last_365_days"
+      },
+      "inputs": {
+        "sigDirection": "Same Direction",
+        "useWickFilter": false,
+        "wickMinRatio": 1.0,
+        "useTrendFilter": true,
+        "emaBasis": "Bar",
+        "emaLen": 200,
+        "slMode": "Signal Candle",
+        "atrLen": 14,
+        "atrMult": 1.0,
+        "rr": 3.5,
+        "qtyPercent": 25.0
+      }
+    },
+    {
+      "id": "stage2-template-240-atr10-0.75",
+      "stage": "stage2-template",
+      "symbol": "MES1!",
+      "timeframe": "240",
+      "range": {
+        "preset": "last_365_days"
+      },
+      "inputs": {
+        "sigDirection": "Same Direction",
+        "useWickFilter": false,
+        "wickMinRatio": 1.0,
+        "useTrendFilter": true,
+        "emaBasis": "Bar",
+        "emaLen": 200,
+        "slMode": "ATR Based",
+        "atrLen": 10,
+        "atrMult": 0.75,
+        "rr": 2.0,
+        "qtyPercent": 25.0
+      }
+    },
+    {
+      "id": "stage2-template-240-atr10-1.0",
+      "stage": "stage2-template",
+      "symbol": "MES1!",
+      "timeframe": "240",
+      "range": {
+        "preset": "last_365_days"
+      },
+      "inputs": {
+        "sigDirection": "Same Direction",
+        "useWickFilter": false,
+        "wickMinRatio": 1.0,
+        "useTrendFilter": true,
+        "emaBasis": "Bar",
+        "emaLen": 200,
+        "slMode": "ATR Based",
+        "atrLen": 10,
+        "atrMult": 1.0,
+        "rr": 2.0,
+        "qtyPercent": 25.0
+      }
+    },
+    {
+      "id": "stage2-template-240-atr10-1.5",
+      "stage": "stage2-template",
+      "symbol": "MES1!",
+      "timeframe": "240",
+      "range": {
+        "preset": "last_365_days"
+      },
+      "inputs": {
+        "sigDirection": "Same Direction",
+        "useWickFilter": false,
+        "wickMinRatio": 1.0,
+        "useTrendFilter": true,
+        "emaBasis": "Bar",
+        "emaLen": 200,
+        "slMode": "ATR Based",
+        "atrLen": 10,
+        "atrMult": 1.5,
+        "rr": 2.0,
+        "qtyPercent": 25.0
+      }
+    },
+    {
+      "id": "stage2-template-240-atr20-0.75",
+      "stage": "stage2-template",
+      "symbol": "MES1!",
+      "timeframe": "240",
+      "range": {
+        "preset": "last_365_days"
+      },
+      "inputs": {
+        "sigDirection": "Same Direction",
+        "useWickFilter": false,
+        "wickMinRatio": 1.0,
+        "useTrendFilter": true,
+        "emaBasis": "Bar",
+        "emaLen": 200,
+        "slMode": "ATR Based",
+        "atrLen": 20,
+        "atrMult": 0.75,
+        "rr": 2.0,
+        "qtyPercent": 25.0
+      }
+    },
+    {
+      "id": "stage2-template-240-atr20-1.0",
+      "stage": "stage2-template",
+      "symbol": "MES1!",
+      "timeframe": "240",
+      "range": {
+        "preset": "last_365_days"
+      },
+      "inputs": {
+        "sigDirection": "Same Direction",
+        "useWickFilter": false,
+        "wickMinRatio": 1.0,
+        "useTrendFilter": true,
+        "emaBasis": "Bar",
+        "emaLen": 200,
+        "slMode": "ATR Based",
+        "atrLen": 20,
+        "atrMult": 1.0,
+        "rr": 2.0,
+        "qtyPercent": 25.0
+      }
+    },
+    {
+      "id": "stage2-template-240-atr20-1.5",
+      "stage": "stage2-template",
+      "symbol": "MES1!",
+      "timeframe": "240",
+      "range": {
+        "preset": "last_365_days"
+      },
+      "inputs": {
+        "sigDirection": "Same Direction",
+        "useWickFilter": false,
+        "wickMinRatio": 1.0,
+        "useTrendFilter": true,
+        "emaBasis": "Bar",
+        "emaLen": 200,
+        "slMode": "ATR Based",
+        "atrLen": 20,
+        "atrMult": 1.5,
+        "rr": 2.0,
+        "qtyPercent": 25.0
+      }
+    },
+    {
+      "id": "stage2-template-240-wick-0.5",
+      "stage": "stage2-template",
+      "symbol": "MES1!",
+      "timeframe": "240",
+      "range": {
+        "preset": "last_365_days"
+      },
+      "inputs": {
+        "sigDirection": "Same Direction",
+        "useWickFilter": true,
+        "wickMinRatio": 0.5,
+        "useTrendFilter": true,
+        "emaBasis": "Bar",
+        "emaLen": 200,
+        "slMode": "Signal Candle",
+        "atrLen": 14,
+        "atrMult": 1.0,
+        "rr": 2.0,
+        "qtyPercent": 25.0
+      }
+    },
+    {
+      "id": "stage2-template-240-wick-1.5",
+      "stage": "stage2-template",
+      "symbol": "MES1!",
+      "timeframe": "240",
+      "range": {
+        "preset": "last_365_days"
+      },
+      "inputs": {
+        "sigDirection": "Same Direction",
+        "useWickFilter": true,
+        "wickMinRatio": 1.5,
+        "useTrendFilter": true,
+        "emaBasis": "Bar",
+        "emaLen": 200,
+        "slMode": "Signal Candle",
+        "atrLen": 14,
+        "atrMult": 1.0,
+        "rr": 2.0,
+        "qtyPercent": 25.0
+      }
+    },
+    {
+      "id": "stage3-15-recency-baseline",
+      "stage": "stage3-validation",
+      "symbol": "MES1!",
+      "timeframe": "15",
+      "range": {
+        "preset": "last_90_days"
+      },
+      "inputs": {
+        "sigDirection": "Same Direction",
+        "useWickFilter": false,
+        "wickMinRatio": 1.0,
+        "useTrendFilter": true,
+        "emaBasis": "Bar",
+        "emaLen": 200,
+        "slMode": "Signal Candle",
+        "atrLen": 14,
+        "atrMult": 1.0,
+        "rr": 2.0,
+        "qtyPercent": 25.0
+      }
+    },
+    {
+      "id": "stage3-60-recency-baseline",
+      "stage": "stage3-validation",
+      "symbol": "MES1!",
+      "timeframe": "60",
+      "range": {
+        "preset": "last_90_days"
+      },
+      "inputs": {
+        "sigDirection": "Same Direction",
+        "useWickFilter": false,
+        "wickMinRatio": 1.0,
+        "useTrendFilter": true,
+        "emaBasis": "Bar",
+        "emaLen": 200,
+        "slMode": "Signal Candle",
+        "atrLen": 14,
+        "atrMult": 1.0,
+        "rr": 2.0,
+        "qtyPercent": 25.0
+      }
+    },
+    {
+      "id": "stage3-240-recency-baseline",
+      "stage": "stage3-validation",
+      "symbol": "MES1!",
+      "timeframe": "240",
+      "range": {
+        "preset": "last_90_days"
+      },
+      "inputs": {
+        "sigDirection": "Same Direction",
+        "useWickFilter": false,
+        "wickMinRatio": 1.0,
+        "useTrendFilter": true,
+        "emaBasis": "Bar",
+        "emaLen": 200,
+        "slMode": "Signal Candle",
+        "atrLen": 14,
+        "atrMult": 1.0,
+        "rr": 2.0,
+        "qtyPercent": 25.0
+      }
+    }
+  ],
+  "input_ids": {
+    "sigDirection": "in_0",
+    "useWickFilter": "in_1",
+    "wickMinRatio": "in_2",
+    "useTrendFilter": "in_3",
+    "emaBasis": "in_4",
+    "emaLen": "in_5",
+    "slMode": "in_6",
+    "atrLen": "in_7",
+    "atrMult": "in_8",
+    "rr": "in_9",
+    "qtyPercent": "in_10"
+  },
+  "live_entity_note": "Verified live 2026-12-15: entity dJzxuY 'Sweep & Manipulation Candle \u2014 Strategy' on CME_MINI:MES1! 15m exposes NO metaInfo() on this TV build (metaInfo undefined, _metaInfo undefined); getInputValues() gives positional in_0..in_10 for the Pine inputs in declaration order, then strategy properties in_11+. Current captain settings at probe: in_0=Any, in_1=true, in_2=1, in_3=true, in_4=Daily, in_5=20, in_6=Signal Candle, in_7=14, in_8=1, in_9=1.5, in_10=25 (NOT Pine defaults). Runner maps via input_ids and read-back-verifies in_N values.",
+  "current_captain_settings_at_probe": {
+    "sigDirection": "Any",
+    "useWickFilter": true,
+    "wickMinRatio": 1,
+    "useTrendFilter": true,
+    "emaBasis": "Daily",
+    "emaLen": 20,
+    "slMode": "Signal Candle",
+    "atrLen": 14,
+    "atrMult": 1,
+    "rr": 1.5,
+    "qtyPercent": 25
+  }
+}

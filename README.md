@@ -217,7 +217,7 @@ tv replay start/step/stop/status/autoplay/trade/set-resolution
 tv stream quote/bars/values/lines/labels/tables/all
 tv ui click/keyboard/hover/scroll/find/type/panel/fullscreen/mouse/dismiss/dialogs
 tv hotlist / screener / news / snapshot
-tv strategy set-deep-bt-range/deep-stats/deep-trades/equity-summary/deep-equity-curve/broker-settings
+tv strategy set-deep-bt-range/deep-stats/deep-trades/equity-summary/deep-equity-curve/broker-settings/sweep
 tv screenshot / discover / ui-state / range / scroll
 ```
 
@@ -320,6 +320,7 @@ standard-backtest results and report the observed mode so the two are never mixe
 | `strategy_get_equity_summary` | Equity-chart legend numbers (cumulative P&L, buy & hold, margin calls) — a plain-text spot read at the cursor, not a time-stamped series |
 | `strategy_get_deep_equity_curve` | The deep-backtest equity curve as a time-stamped point series ({time_ms, value, high, low} per bar) read from the panel's backtest report state; reports truncation and, if the report is unreachable, returns the legend with curve_available:false rather than inventing points |
 | `strategy_set_broker_settings` | Write Strategy Tester broker settings (initial capital, order size, pyramiding, commission, leverage, slippage) with read-back confirmation |
+| `tv strategy sweep` (CLI) | Resumable deep-backtest parameter sweep from a matrix JSON (`--dry-run`/`--smoke`, JSONL+CSV per trial) — see `docs/deep-backtest-sweep.md` and `examples/sweep-mes1.json` |
 
 ### News & Signals
 

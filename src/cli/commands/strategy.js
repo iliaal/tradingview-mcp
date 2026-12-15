@@ -1,5 +1,7 @@
 import { register } from '../router.js';
 import * as core from '../../core/strategy.js';
+import * as sweepCore from '../../core/sweep.js';
+import { readFileSync } from 'node:fs';
 
 register('strategy', {
   description: 'Strategy Tester deep-backtest surface (panel DOM reads + equity curve + broker settings)',
@@ -69,6 +71,22 @@ register('strategy', {
           throw new Error('Usage: tv strategy set-deep-bt-preset <preset> (last_7_days, last_30_days, last_90_days, last_365_days, entire_history)');
         }
         return core.setDeepBacktestPreset({ preset });
+      },
+    }],
+    ['sweep', {
+      description: 'Run a resumable deep-backtest parameter sweep from a matrix JSON file: try `tv strategy sweep --matrix examples/sweep-mes1.json --dry-run`',
+      options: {
+        matrix: { type: 'string', description: 'Path to matrix JSON (see examples/sweep-mes1.json)' },
+        out: { type: 'string', description: 'Output directory for trials.jsonl/results.csv/results.json (default sweep-out)' },
+        'dry-run': { type: 'boolean', description: 'Print expanded matrix + count without touching Desktop' },
+        smoke: { type: 'boolean', description: 'Only first timeframe, first 3 trials (live proof mode)' },
+        'no-resume': { type: 'boolean', description: 'Ignore completed trials in output dir and re-run all' },
+      },
+      handler: (opts, positionals) => {
+        const path = opts.matrix || positionals[0];
+        if (!path) throw new Error('Usage: tv strategy sweep --matrix <file.json> [--dry-run|--smoke] [--out <dir>]');
+        const matrix = JSON.parse(readFileSync(path, 'utf8'));
+        return sweepCore.runSweep({ matrix, outputDir: opts.out || 'sweep-out', dryRun: !!opts['dry-run'], smoke: !!opts.smoke, resume: !opts['no-resume'] });
       },
     }],
   ]),

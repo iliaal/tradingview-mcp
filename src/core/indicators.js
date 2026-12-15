@@ -122,6 +122,31 @@ export async function setInputs({ entity_id, inputs: inputsRaw, _deps }) {
   };
 }
 
+/**
+ * Read a study's full input schema + current values (id, display name,
+ * type, options, value). The sweep runner proves input keys/defaults from
+ * this instead of assuming names from Pine source comments.
+ */
+export async function getInputs({ entity_id, _deps }) {
+  const { evaluate } = _resolve(_deps);
+  if (!entity_id) throw new Error('entity_id is required. Use chart_get_state to find study IDs.');
+  const result = await evaluate(`
+    (function() {
+      var chart = ${CHART_API};
+      var study = chart.getStudyById(${safeString(entity_id)});
+      if (!study) return { error: 'Study not found: ' + ${safeString(entity_id)} };
+      var meta = null;
+      try { meta = typeof study.metaInfo === 'function' ? study.metaInfo() : study._metaInfo; } catch(e) {}
+      function metaFor(id){ if(!meta||!Array.isArray(meta.inputs)) return null; for(var k=0;k<meta.inputs.length;k++) if(meta.inputs[k]&&meta.inputs[k].id===id) return meta.inputs[k]; return null; }
+      var inputs = (study.getInputValues()||[]).filter(function(it){return !(it.id==='text'&&typeof it.value==='string'&&it.value.length>200)&&!(typeof it.value==='string'&&it.value.length>500);}).map(function(it){ var mi=metaFor(it.id); return { id: it.id, value: it.value==null?null:it.value, name: mi?(mi.name||null):null, type: mi?(mi.type||null):null, options: mi&&Array.isArray(mi.options)?mi.options.slice(0,50):null }; });
+      var name=null; try{ name=study.name||null; }catch(e){}
+      return { inputs: inputs, study_name: name };
+    })()
+  `);
+  if (result && result.error) throw new Error(result.error);
+  return { success: true, entity_id, study_name: result?.study_name ?? null, inputs: result?.inputs || [] };
+}
+
 export async function toggleVisibility({ entity_id, visible, _deps }) {
   const { evaluate } = _resolve(_deps);
   if (!entity_id) throw new Error('entity_id is required. Use chart_get_state to find study IDs.');
