@@ -177,7 +177,13 @@ describe('CLI — pine analyze (offline)', () => {
   });
 });
 
-describe('CLI — pine check (server compile)', () => {
+// Offline-safe: SKIP_NETWORK_TESTS=1 (used by `npm run test:offline`) skips
+// tests that call the live TradingView pine-facade API.
+const OFFLINE_SKIP = process.env.SKIP_NETWORK_TESTS === '1'
+  ? 'requires network access to TradingView (SKIP_NETWORK_TESTS=1)'
+  : false;
+
+describe('CLI — pine check (server compile)', { skip: OFFLINE_SKIP }, () => {
   it('compiles valid Pine Script', () => {
     const source = '//@version=6\nindicator("test")\nplot(close)';
     const { stdout, exitCode } = run(['pine', 'check'], { input: source });

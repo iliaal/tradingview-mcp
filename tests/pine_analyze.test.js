@@ -143,7 +143,13 @@ strategy.entry("Long", strategy.long)`);
   });
 });
 
-describe('pine_check — server compile', () => {
+// Offline-safe: SKIP_NETWORK_TESTS=1 (used by `npm run test:offline`) skips
+// tests that call the live TradingView pine-facade API.
+const OFFLINE_SKIP = process.env.SKIP_NETWORK_TESTS === '1'
+  ? 'requires network access to TradingView (SKIP_NETWORK_TESTS=1)'
+  : false;
+
+describe('pine_check — server compile', { skip: OFFLINE_SKIP }, () => {
   it('should compile valid Pine Script via TradingView API', async () => {
     const source = `//@version=6
 indicator("API Test", overlay=true)
